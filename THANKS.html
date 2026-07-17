@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You For Your Support</title>
+    <style>
+        /* ---- Reset & Base ---- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #00040a;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            padding: 1.5rem;
+            background-image: radial-gradient(circle at 30% 40%, #0a1a3a 0%, #000000 80%);
+        }
+
+        /* ---- Glowing Card ---- */
+        .support-card {
+            max-width: 720px;
+            width: 100%;
+            padding: 3.5rem 2.5rem;
+            background: rgba(6, 12, 30, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(30, 80, 200, 0.25);
+            box-shadow: 
+                0 0 80px rgba(25, 118, 210, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.02);
+            text-align: center;
+            position: relative;
+            transition: box-shadow 0.4s ease;
+            animation: glowPulse 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes glowPulse {
+            0% {
+                box-shadow: 0 0 40px rgba(25, 118, 210, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+                border-color: rgba(30, 80, 200, 0.2);
+            }
+            100% {
+                box-shadow: 0 0 100px rgba(25, 118, 210, 0.2), 0 0 200px rgba(25, 118, 210, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+                border-color: rgba(30, 144, 255, 0.4);
+            }
+        }
+
+        /* ---- Icon / Logo ---- */
+        .icon-wrapper {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #0d47a1, #000814);
+            border: 1px solid #1a5bb5;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 0 40px rgba(25, 118, 210, 0.15);
+        }
+
+        .icon-wrapper svg {
+            width: 44px;
+            height: 44px;
+            fill: none;
+            stroke: #4fc3f7;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ---- Typography ---- */
+        .title {
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #90caf9, #2196f3, #0d47a1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 0 60px rgba(33, 150, 243, 0.15);
+        }
+
+        .message {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            color: #b0c4e8;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+            margin-bottom: 2.2rem;
+            padding: 0 0.5rem;
+        }
+
+        .message strong {
+            color: #e3edff;
+            font-weight: 500;
+            background: linear-gradient(135deg, #ffffff, #90caf9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ---- Divider ---- */
+        .divider {
+            width: 80px;
+            height: 3px;
+            margin: 0 auto 2rem auto;
+            background: linear-gradient(90deg, transparent, #2196f3, #4fc3f7, transparent);
+            border-radius: 4px;
+        }
+
+        /* ---- Footer / Meta ---- */
+        .footer-note {
+            font-size: 0.85rem;
+            color: #4a6a9a;
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .footer-note .heart {
+            color: #ef5350;
+            display: inline-block;
+            animation: heartBeat 1.2s infinite ease-in-out;
+            font-size: 1.1rem;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+
+        /* ---- Decorative corner glints ---- */
+        .glint {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .glint.tl {
+            top: -80px;
+            left: -80px;
+            width: 250px;
+            height: 250px;
+            background: #0d47a1;
+        }
+
+        .glint.br {
+            bottom: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            background: #1a237e;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 480px) {
+            .support-card {
+                padding: 2.5rem 1.5rem;
+                border-radius: 1.8rem;
+            }
+            .icon-wrapper {
+                width: 64px;
+                height: 64px;
+            }
+            .icon-wrapper svg {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="support-card">
+
+        <!-- Ambient glints -->
+        <div class="glint tl"></div>
+        <div class="glint br"></div>
+
+        <!-- Shield / Heart Icon -->
+        <div class="icon-wrapper">
+            <svg viewBox="0 0 24 24" stroke="currentColor">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+            </svg>
+        </div>
+
+        <!-- Main Text -->
+        <h1 class="title">THANK YOU</h1>
+
+        <p class="message">
+            For your support. It helps us to keep up our <strong>survice</strong> running.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="footer-note">
+            <span>Powered by</span>
+            <span style="color: #4fc3f7; font-weight: 600;">IPTV IND</span>
+            <span class="heart">❤️</span>
+            <span style="color: #4a6a9a;">|</span>
+            <span style="color: #5a7a9a;">#KeepStreaming</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
